@@ -1,0 +1,28 @@
+# Godot
+.godot/
+*.translation
+
+# 构建产物
+build/
+*.apk
+*.aab
+*.pck
+*.zip
+
+# 区块数据（39MB，用户自己生成）
+data/chunks/
+data/world_nether/
+data/world_the_end/
+
+# Cuberite 运行时
+world/
+world_nether/
+world_the_end/
+logs/
+settings.ini
+webadmin.ini
+
+# 系统
+*.tmp
+*.log
+.DS_Store
