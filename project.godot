@@ -1,0 +1,52 @@
+; MinecraftAllInOne 3D - Godot 版
+; 真 3D 方块渲染，数据源 Cuberite
+;
+; 引擎: Godot 4.7.2
+; 数据: Cuberite (Apache 2.0)
+; 许可: MIT
+
+config_version=5
+
+[application]
+
+config/name="MinecraftAllInOne 3D"
+config/description="Minecraft 种子 3D 世界查看器 —— 真方块渲染"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+; ★ Android 导出必需：ETC2 / ASTC
+textures/vram_compression/import_etc2_astc=true
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+; ★ SwiftShader 兼容：减少 shader uniform 数量
+rendering/shader_compiler/shader_cache/enabled=false
+rendering/limits/global_shader_variables/buffer_size=64
+rendering/anti_aliasing/quality/msaa_3d=0
+
+textures/default_filters/use_nearest_mipmap_filter=false
+
+; ★ 抗锯齿：MSAA 4x + 屏幕空间 AA
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1
+
+; ★ 阴影：PCF16 软阴影 + 高分辨率贴图
+
+; ★ 法线/深度精度
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[physics]
+
+common/enable_pause_aware_picking=true
